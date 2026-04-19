@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi'Desen | Tasarım Stüdyosu</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #fcfcfc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .studio-card {
+            background: #ffffff;
+            width: 900px;
+            max-width: 95%;
+            min-height: 680px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .step-panel { display: none; }
+        .step-panel.active { display: block; animation: slideUp 0.4s ease; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title { color: #E6C280; font-size: 2.2rem; margin-bottom: 10px; font-weight: bold; }
+        .step-sub { color: #888; font-size: 1.1rem; margin-bottom: 30px; }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .item-card {
+            border: 1px solid #eee;
+            padding: 30px 15px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #fff;
+        }
+
+        .item-card:hover { border-color: #E6C280; background: #fdfaf5; transform: translateY(-5px); }
+        .item-card.selected { border: 2px solid #1a1a1a; background: #fdfaf5; }
+
+        .footer-nav {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 30px;
+            border-top: 1px solid #f1f1f1;
+        }
+
+        .btn {
+            padding: 15px 50px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #1a1a1a;
+        }
+
+        .btn-next { background: #1a1a1a; color: white; }
+        .btn-next:hover { background: #E6C280; border-color: #E6C280; color: #1a1a1a; }
+        .btn-prev { background: white; color: #1a1a1a; }
+        .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <div class="studio-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <a href="index.html" style="text-decoration: none; color: #1a1a1a; font-weight: bold; border-bottom: 2px solid #E6C280;">← Ana Sayfaya Dön</a>
+            <span style="background: #fdfaf5; color: #C5A059; padding: 8px 20px; border-radius: 20px; font-weight: bold;">Tasarım Stüdyosu</span>
+        </div>
+
+        <div id="step1" class="step-panel active">
+            <h2 class="step-title">1. Ürün Seçimi</h2>
+            <p class="step-sub">Tasarlamak istediğiniz kategoriyi belirleyin.</p>
+            <div class="selection-grid">
+                <div class="item-card" onclick="mark(this)">Tişört</div>
+                <div class="item-card" onclick="mark(this)">Pantolon</div>
+                <div class="item-card" onclick="mark(this)">Elbise</div>
+                <div class="item-card" onclick="mark(this)">Pijama Takımı</div>
+                <div class="item-card" onclick="mark(this)">Etek</div>
+                <div class="item-card" onclick="mark(this)">Gömlek</div>
+            </div>
+        </div>
+
+        <div id="step2" class="step-panel">
+            <h2 class="step-title">2. Stil Detayları</h2>
+            <p class="step-sub">Kalıp ve tarzınızı belirleyin.</p>
+            <div class="selection-grid">
+                <div class="item-card" onclick="mark(this)">Oversize</div>
+                <div class="item-card" onclick="mark(this)">Slim Fit</div>
+                <div class="item-card" onclick="mark(this)">Modern</div>
+                <div class="item-card" onclick="mark(this)">Klasik</div>
+                <div class="item-card" onclick="mark(this)">Spor</div>
+                <div class="item-card" onclick="mark(this)">Vintage</div>
+            </div>
+        </div>
+
+        <div id="step3" class="step-panel">
+            <h2 class="step-title">3. Kumaş Seçimi</h2>
+            <p class="step-sub">Tasarımınız için en uygun dokuyu seçin.</p>
+            <div class="selection-grid">
+                <div class="item-card" onclick="mark(this)">%100 Pamuk</div>
+                <div class="item-card" onclick="mark(this)">Keten</div>
+                <div class="item-card" onclick="mark(this)">İpek Karma</div>
+                <div class="item-card" onclick="mark(this)">Yünlü Dokuma</div>
+                <div class="item-card" onclick="mark(this)">Viskon</div>
+                <div class="item-card" onclick="mark(this)">Saten</div>
+            </div>
+        </div>
+
+        <div id="step4" class="step-panel">
+            <h2 class="step-title">4. AI Tasarımın Hazır!</h2>
+            <p class="step-sub">Seçimlerine göre tasarımın simüle edildi.</p>
+            <div style="height: 250px; background: #fdfaf5; border: 2px dashed #E6C280; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #C5A059; font-weight: bold; font-size: 1.2rem; text-align: center; padding: 20px;">
+                Tebrikler! Tasarımın başarıyla oluşturuldu.<br>Şimdi sana en uygun terzileri listeleyelim.
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <button id="pBtn" class="btn btn-prev" onclick="move(-1)" disabled>Geri</button>
+            <button id="nBtn" class="btn btn-next" onclick="move(1)">İleri</button>
+        </div>
+    </div>
+
+    <script>
+        let cur = 1;
+        const total = 4;
+        function mark(el) {
+            el.parentElement.querySelectorAll('.item-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function move(dir) {
+            if (cur + dir > total) { window.location.href = 'eslesme.html'; return; }
+            document.getElementById(`step${cur}`).classList.remove('active');
+            cur += dir;
+            document.getElementById(`step${cur}`).classList.add('active');
+            
+            document.getElementById('pBtn').disabled = (cur === 1);
+            document.getElementById('nBtn').innerText = (cur === total) ? 'Terzileri Gör' : 'İleri';
+        }
+    </script>
+</body>
+</html>

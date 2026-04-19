@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi'Desen | Üretici Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light-gray">
+    <div class="page-container" style="max-width: 900px;">
+        <div style="text-align: left; margin-bottom: 20px;">
+            <a href="index.html" style="text-decoration: none; color: #1a1a1a; font-weight: bold;">← Ana Sayfaya Dön</a>
+        </div>
+        <h2 class="gold-text" style="font-size: 2rem; margin-bottom: 10px;">Üretici Yönetim Paneli</h2>
+        <p class="subtitle">Gelen siparişlerinizi ve müşteri taleplerinizi buradan yönetin.</p>
+
+        <div class="cards-container">
+            <div class="card" style="text-align: left; width: 100%; margin-bottom: 15px; border-left: 5px solid #E6C280;">
+                <h3 style="display: flex; justify-content: space-between;">
+                    Sipariş #1024 
+                    <span style="font-size: 0.8rem; background: #eee; padding: 5px; border-radius: 5px;">Yeni Talep</span>
+                </h3>
+                <p style="margin-top: 10px;"><strong>Müşteri:</strong> Ayşe Yılmaz</p>
+                <p><strong>Ürün:</strong> Özel Kesim Siyah Ceket</p>
+                <p><strong>Durum:</strong> Ölçüler onay bekliyor.</p>
+                <button class="cta-button" style="padding: 8px 15px; font-size: 0.9rem; margin-top: 10px;">Mesaj Gönder / Detayları Gör</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

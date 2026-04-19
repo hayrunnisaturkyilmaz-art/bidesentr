@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi'Desen | Üretici ve Satıcı Başvurusu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #ffffff;">
+
+    <div class="page-container" style="max-width: 750px; margin: 40px auto; padding: 0 20px;">
+        
+        <div style="text-align: left; margin-bottom: 40px;">
+            <a href="index.html" style="text-decoration: none; color: #1a1a1a; font-weight: bold; font-size: 1.1rem; border-bottom: 2px solid #E6C280; padding-bottom: 5px;">← Ana Sayfaya Dön</a>
+        </div>
+
+        <div style="width: 100%; box-sizing: border-box; margin: 0 auto; display: block;">
+            
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span class="gold-badge" style="margin-bottom: 20px; display: inline-block; padding: 8px 20px; font-size: 0.95rem; letter-spacing: 2px;">ÜRETİCİ BAŞVURUSU</span>
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px; color: #1a1a1a;">Bi'Desen'de Mağazanızı Açın</h2>
+                <p class="subtitle" style="font-size: 1.1rem; line-height: 1.7; max-width: 600px; margin: 0 auto; color: #666;">Sınırlı sayıdaki ilk üretici havuzumuza katılmak için bilgilerinizi bırakın. Ekibimiz en kısa sürede dönüş yapacaktır.</p>
+            </div>
+
+            <form id="satici-form" class="early-access-form" style="display: flex; flex-direction: column; gap: 30px; text-align: left; max-width: 600px; margin: 0 auto;">
+                
+                <div data-fs-success class="form-feedback success" style="margin-bottom: 0;">Başvurunuz başarıyla alındı! İnceleme sonrası size ulaşacağız.</div>
+                <div data-fs-error class="form-feedback error" style="margin-bottom: 0;">Bir hata oluştu. Lütfen bilgilerinizi kontrol edin.</div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label for="magaza-adi" style="font-weight: bold; color: #1a1a1a; font-size: 1rem;">Mağaza / Atölye Adı *</label>
+                    <input type="text" id="magaza-adi" name="magaza-adi" data-fs-field placeholder="Örn: Moda Terzisi..." style="width: 100%; box-sizing: border-box; border: 1px solid #ddd; padding: 18px; border-radius: 8px; font-size: 1rem; background-color: #fafafa;" required>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label for="yetkili-isim" style="font-weight: bold; color: #1a1a1a; font-size: 1rem;">Yetkili Adı Soyadı *</label>
+                    <input type="text" id="yetkili-isim" name="yetkili-isim" data-fs-field placeholder="Adınız Soyadınız..." style="width: 100%; box-sizing: border-box; border: 1px solid #ddd; padding: 18px; border-radius: 8px; font-size: 1rem; background-color: #fafafa;" required>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label for="email" style="font-weight: bold; color: #1a1a1a; font-size: 1rem;">E-Posta Adresi *</label>
+                    <input type="email" id="email" name="email" data-fs-field placeholder="iletisim@magazaniz.com" style="width: 100%; box-sizing: border-box; border: 1px solid #ddd; padding: 18px; border-radius: 8px; font-size: 1rem; background-color: #fafafa;" required>
+                    <span data-fs-error="email" class="email-error-msg"></span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label for="vergi-no" style="font-weight: bold; color: #1a1a1a; font-size: 1rem;">Vergi Numarası / T.C. Kimlik (Opsiyonel)</label>
+                    <input type="text" id="vergi-no" name="vergi-no" data-fs-field placeholder="Zorunlu değil, değerlendirmeyi hızlandırır." style="width: 100%; box-sizing: border-box; border: 1px solid #ddd; padding: 18px; border-radius: 8px; font-size: 1rem; background-color: #fafafa;">
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <label style="font-weight: bold; color: #1a1a1a; font-size: 1rem;">Hangi Kategorilerde Üretim Yapıyorsunuz? *</label>
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 5px; font-size: 1rem; color: #444;">
+                        <label style="cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 12px;">
+                            <input type="checkbox" name="kategori" value="Kadin_Giyim" style="width: 20px; height: 20px; margin: 0; accent-color: #E6C280;"> 
+                            <span>Kadın Giyim</span>
+                        </label>
+                        <label style="cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 12px;">
+                            <input type="checkbox" name="kategori" value="Erkek_Giyim" style="width: 20px; height: 20px; margin: 0; accent-color: #E6C280;"> 
+                            <span>Erkek Giyim</span>
+                        </label>
+                        <label style="cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 12px;">
+                            <input type="checkbox" name="kategori" value="Abiye" style="width: 20px; height: 20px; margin: 0; accent-color: #E6C280;"> 
+                            <span>Abiye / Özel Dikim</span>
+                        </label>
+                        <label style="cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 12px;">
+                            <input type="checkbox" name="kategori" value="Aksesuar" style="width: 20px; height: 20px; margin: 0; accent-color: #E6C280;"> 
+                            <span>Aksesuar / Çanta</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" data-fs-submit-btn class="cta-button" style="width: 100%; margin-top: 20px; padding: 20px; font-size: 1.2rem; background-color: #1a1a1a; color: #E6C280; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; transition: 0.3s;">Başvuruyu Tamamla</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 40px; margin-bottom: 40px; color: #aaa; font-size: 0.9rem;">
+                <p>&copy; 2026 Bi'Desen Satıcı Platformu</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+      formspree("initForm", { formElement: "#satici-form", formId: "xvzdrybl" });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bi'Desen | Terzi Eşleşmeleri</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .producer-card {
+            display: grid;
+            grid-template-columns: 220px 1fr 240px;
+            gap: 30px;
+            align-items: center;
+            background: #fff;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .producer-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(197, 160, 89, 0.2);
+            box-shadow: 0 20px 50px rgba(197, 160, 89, 0.12);
+        }
+        .img-container {
+            width: 220px;
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .tags-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .tag {
+            background: #fdfaf5;
+            color: #C5A059;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            font-weight: 500;
+        }
+        .price-section {
+            border-left: 2px solid #f1f1f1;
+            padding-left: 35px;
+            text-align: right;
+        }
+        .cta-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: #1a1a1a;
+            color: #E6C280;
+            transition: 0.3s;
+        }
+        .cta-button:hover {
+            background: #E6C280;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body style="background-color: #ffffff; padding-top: 60px;">
+
+    <div class="page-container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px;">
+            <a href="index.html" style="text-decoration: none; color: #1a1a1a; font-weight: bold; border-bottom: 2px solid #E6C280; padding-bottom: 5px; font-size: 1.1rem;">← Ana Sayfaya Dön</a>
+            <h2 class="gold-text" style="font-size: 2.5rem;">Önerilen Üreticiler</h2>
+        </div>
+
+        <div class="producer-card">
+            <div class="img-container">
+                <img src="atolye.jpg" alt="Atölye Modern">
+            </div>
+            <div class="info-section">
+                <h3 style="font-size: 1.8rem; color: #1a1a1a; margin-bottom: 10px;">Atölye Modern</h3>
+                <div style="color: #f39c12; font-size: 1.1rem; margin-bottom: 20px;">★★★★★ (125)</div>
+                <div class="tags-container">
+                    <span class="tag">Tişört</span>
+                    <span class="tag">Gömlek</span>
+                </div>
+            </div>
+            <div class="price-section">
+                <div style="font-size: 2rem; font-weight: bold; color: #1a1a1a; margin-bottom: 8px;">1.250 TL</div>
+                <button class="cta-button" onclick="openChat('Atölye Modern')">Sohbeti Başlat</button>
+            </div>
+        </div>
+
+        <div class="producer-card">
+            <div class="img-container">
+                <img src="terzi.jpg" alt="Klasik Giyim Evi">
+            </div>
+            <div class="info-section">
+                <h3 style="font-size: 1.8rem; color: #1a1a1a; margin-bottom: 10px;">Klasik Giyim Evi</h3>
+                <div style="color: #f39c12; font-size: 1.1rem; margin-bottom: 20px;">★★★★☆ (98)</div>
+                <div class="tags-container">
+                    <span class="tag">Pantolon</span>
+                    <span class="tag">Abiye</span>
+                </div>
+            </div>
+            <div class="price-section">
+                <div style="font-size: 2rem; font-weight: bold; color: #1a1a1a; margin-bottom: 8px;">1.800 TL</div>
+                <button class="cta-button" onclick="openChat('Klasik Giyim Evi')">Sohbeti Başlat</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-window" style="display: none; position: fixed; bottom: 20px; right: 20px; width: 350px; height: 450px; background: white; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); z-index: 1000; flex-direction: column; overflow: hidden; border: 1px solid #E6C280;">
+        <div style="background: #1a1a1a; color: #E6C280; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+            <strong id="chat-target-name">Mesajlaşma</strong>
+            <button onclick="closeChat()" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem;">×</button>
+        </div>
+        <div id="chat-messages" style="flex-grow: 1; padding: 15px; overflow-y: auto; background: #f9f9f9; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem;">
+            <div style="background: #eee; padding: 10px; border-radius: 10px 10px 10px 0; align-self: flex-start;">
+                Merhaba! Tasarımınızı inceledim, kumaş seçiminiz harika.
+            </div>
+        </div>
+        <div style="padding: 15px; border-top: 1px solid #eee; display: flex; gap: 10px;">
+            <input type="text" id="chat-input" placeholder="Mesajınızı yazın..." style="flex-grow: 1; border: 1px solid #ddd; padding: 10px; border-radius: 20px; outline: none;">
+            <button onclick="sendMessage()" style="background: #E6C280; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold;">Gönder</button>
+        </div>
+    </div>
+
+    <script>
+        function openChat(name) {
+            document.getElementById('chat-target-name').innerText = name;
+            document.getElementById('chat-window').style.display = 'flex';
+        }
+        function closeChat() {
+            document.getElementById('chat-window').style.display = 'none';
+        }
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const messages = document.getElementById('chat-messages');
+            if (input.value.trim() !== "") {
+                const msg = document.createElement('div');
+                msg.style = "background: #1a1a1a; color: #E6C280; padding: 10px; border-radius: 10px 10px 0 10px; align-self: flex-end; margin-bottom: 5px;";
+                msg.innerText = input.value;
+                messages.appendChild(msg);
+                input.value = "";
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
